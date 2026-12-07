@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smsvar"
+version = "1.0.0"
+description = "Official Python client for the SMSVAR SMS verification API: buy virtual numbers and read SMS codes."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "IRODEV LTD", email = "info@smsvar.com" }]
+keywords = ["sms", "sms-verification", "virtual-number", "otp", "receive-sms", "smsvar"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications :: Telephony",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://smsvar.com/en/sms-verification-api"
+Documentation = "https://smsvar.com/en/sms-verification-api"
+Source = "https://github.com/smsvar/smsvar-python"
+Issues = "https://github.com/smsvar/smsvar-python/issues"
+
+[tool.setuptools]
+packages = ["smsvar"]
+
+[tool.setuptools.package-data]
+smsvar = ["py.typed"]
