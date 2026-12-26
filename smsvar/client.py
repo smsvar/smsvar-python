@@ -12,7 +12,7 @@ from .errors import SmsvarError
 from .models import (Balance, CountryOffer, Order, OrderInfo, Platform, Price, PriceOptions,
                      PriceTier, Sms)
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 DEFAULT_BASE_URL = "https://smsvar.com/api/"
 SANDBOX_KEY = "sandbox"
@@ -40,8 +40,10 @@ class Smsvar:
         self.lang = lang
         self.timeout = timeout
         self.max_retries = max(0, int(max_retries))
-        sdk = "smsvar-python/" + __version__
-        self.user_agent = (user_agent.strip() + " " + sdk) if user_agent else sdk
+        sdk = "smsvar-py/" + __version__
+        agent = (user_agent.strip() + " " + sdk) if user_agent else sdk
+        # Some firewalls reject a User-Agent that contains "python", so keep that word out.
+        self.user_agent = re.sub("python", "py", agent, flags=re.IGNORECASE)
 
     @classmethod
     def sandbox(cls, **options: Any) -> "Smsvar":

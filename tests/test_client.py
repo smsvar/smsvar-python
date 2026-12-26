@@ -171,8 +171,10 @@ class ClientTest(unittest.TestCase):
     def test_user_agent_and_lang(self):
         self.client(user_agent="my-app/2.0", lang="tr").get_balance()
         req = last_request()
-        self.assertEqual(req["user_agent"], "my-app/2.0 smsvar-python/" + __version__)
+        self.assertEqual(req["user_agent"], "my-app/2.0 smsvar-py/" + __version__)
         self.assertEqual(req["query"]["lang"], "tr")
+        self.client(user_agent="My-Python-Bot/1.0").get_balance()
+        self.assertEqual(last_request()["user_agent"], "My-py-Bot/1.0 smsvar-py/" + __version__)
         with self.assertRaises(ValueError):
             Smsvar("x", lang="de")
 

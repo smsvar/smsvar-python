@@ -127,7 +127,7 @@ Smsvar(
     lang="en",              # message language: tr, en, zh, pt, es
     timeout=30,             # seconds per request
     max_retries=2,          # for read-only calls on network errors, HTTP 429 and 5xx
-    user_agent="my-app/1.0" # sent before smsvar-python/x.y.z
+    user_agent="my-app/1.0" # sent before smsvar-py/x.y.z
 )
 ```
 
